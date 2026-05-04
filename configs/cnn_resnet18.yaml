@@ -1,0 +1,14 @@
+defaults:
+  - base
+
+model:
+  name: resnet18
+  pretrained: true
+  freeze_layers: 2        # freeze bn1 + layer1 + layer2 (pretrained ImageNet features)
+                          # conv1 excluded from freeze — it was re-initialised for 1-channel input
+  dropout: 0.3            # reduced from 0.5 — was causing train_f1 < val_f1
+  input_channels: 1
+
+training:
+  learning_rate: 1.0e-4
+  batch_size: 32

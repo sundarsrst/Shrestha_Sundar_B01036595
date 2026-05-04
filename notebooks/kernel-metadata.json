@@ -1,0 +1,15 @@
+{
+  "id": "sundarsrst/com748-deepfake-training",
+  "title": "com748-deepfake-training",
+  "code_file": "kaggle_training.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "sundarsrst/com748-deepfake-music-spectrograms"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

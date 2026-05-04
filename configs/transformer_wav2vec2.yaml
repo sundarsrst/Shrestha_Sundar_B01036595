@@ -1,0 +1,25 @@
+defaults:
+  - base
+
+model:
+  name: wav2vec2
+  pretrained_model: facebook/wav2vec2-base
+  freeze_feature_extractor_epochs: 9999  # keep CNN feature extractor frozen throughout — avoids catastrophic forgetting
+  dropout: 0.1
+  hidden_dim: 256
+
+data:
+  batch_size: 16                      # smaller than CNN — raw waveforms are 80000 samples/item
+  sample_rate: 16000                  # Wav2Vec2 pretrained at 16kHz — override base.yaml (44100)
+
+training:
+  learning_rate: 2.0e-5              # standard Wav2Vec2 fine-tuning LR (1e-4 causes all-fake collapse by epoch 2)
+  warmup_epochs: 5                   # longer warmup to stabilise transformer layers before full LR
+  feature_extractor_lr_scale: 0.1   # not used (extractor stays frozen), kept for compatibility
+  mixed_precision: true
+  k_folds: 3                         # 3-fold instead of 5 — Wav2Vec2 is slower, fits Kaggle 9h limit
+  epochs: 30                         # reduced from 50 — early stopping handles convergence
+  early_stopping_patience: 5         # reduced from 10 — faster convergence expected
+
+paths:
+  checkpoint_dir: outputs/checkpoints/v12/  # v12 = Kaggle kernel v12 that produced this run

@@ -1,0 +1,45 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Credentials — never commit these
+*.json
+!notebooks/kernel-metadata.json
+!configs/*.yaml
+
+# Model checkpoints and large data
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.h5
+data/
+outputs/
+mlruns/
+
+# Logs
+*.log
+com748-wav2vec2-training.log
+
+# IDE
+.vscode/
+.idea/
+*.swp

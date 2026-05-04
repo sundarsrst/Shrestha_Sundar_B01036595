@@ -1,0 +1,45 @@
+data:
+  sample_rate: 44100     # CD quality — Nyquist=22050Hz, captures full 5-16kHz AI artifact band (Deezer/ISMIR 2025)
+  duration_seconds: 5
+  n_mels: 128
+  n_fft: 2048            # ~21.5Hz/bin at 44100Hz — standard for music analysis
+  hop_length: 512        # 11.6ms time resolution at 44100Hz
+  batch_size: 32
+  num_workers: 4
+  debug_samples: null  # set to an int (e.g. 100) to limit samples per class; null = full dataset
+  spec_augment: true   # SpecAugment during training (freq + time masking)
+  freq_mask_param: 27  # max mel bins to mask per frequency mask
+  time_mask_param: 50  # max time frames to mask per time mask (reduced from 100 — 32% masking was excessive)
+
+training:
+  epochs: 50
+  learning_rate: 5.0e-5         # reduced from 1e-4 — oscillating curves showed divergence at 1e-4
+  warmup_epochs: 3              # linear LR warmup: 5e-6 → 5e-5 over 3 epochs, then cosine decay
+  weight_decay: 1.0e-5
+  early_stopping_patience: 10
+  label_smoothing: 0.0          # disabled — focal loss handles calibration internally
+  use_focal_loss: true          # focal loss (gamma=2.0) replaces BCE
+  focal_gamma: 2.0              # focusing parameter — higher = more focus on hard examples
+  # pos_weight: not needed — dataset is ~46% real / 54% fake (40k SONICS real + 25k FMA Medium
+  # vs 49k SONICS fake + 27k FakeMusicCaps). Focal loss gamma=2.0 handles residual imbalance.
+  mixup_alpha: 0.2              # reduced from 0.4 — research confirms 0.4 too aggressive for audio
+  mixed_precision: true
+  k_folds: 5
+  seed: 42
+  grad_clip: 1.0
+
+paths:
+  data_root: data/
+  checkpoint_dir: outputs/checkpoints/
+  figures_dir: outputs/figures/
+  metrics_dir: outputs/metrics/
+  xai_dir: outputs/xai/
+
+mlflow:
+  experiment_name: deepfake_music_detection
+  tracking_uri: mlruns/
+
+xai:
+  gradcam_batch_size: 8
+  shap_background_samples: 100
+  shap_explain_samples: 50
